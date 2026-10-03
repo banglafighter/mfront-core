@@ -20,6 +20,10 @@ export const mcRouterUseParams = useParams
 export const mcRouterUseNavigation = useNavigation
 export const mcRouterUseNavigate = useNavigate
 
+export {
+    useLocation as mcRouterUseLocation,
+} from "react-router"
+
 
 export function createMcReactRoute(routes: any, options?: any) {
     return createBrowserRouter(routes, options)
