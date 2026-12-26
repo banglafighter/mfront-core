@@ -21,6 +21,7 @@ export interface HTTPCallbacks<TData, TMeta = unknown> {
 export type HTTPDownloadItem = string | ({ url: string; filename?: string; download?: never } & HTTPRequest)
 
 export interface HTTPBatchOptions {
+    signal?: HTTPRequest["signal"]
     concurrency?: number
     showLoader?: boolean
     onProgress?: (progress: { completed: number; total: number; percent: number }) => CallbackResult
