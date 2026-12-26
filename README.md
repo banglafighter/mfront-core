@@ -8,3 +8,5 @@ mFront all core shared logic and services
 [Maintaining the guide](docs/contributing.adoc)
 
 [Shared stores](docs/store.adoc)
+
+[Application configuration](docs/application-config.adoc)

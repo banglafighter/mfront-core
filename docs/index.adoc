@@ -23,6 +23,8 @@ The examples cover student form values, buttons, validation errors and labels.
 |<<store,createStore>>
 |Read public environment settings
 |<<environment,env>>
+|Define application settings and static data
+|<<application-config,Configuration contracts>>
 |===
 
 == Use the workspace package
@@ -67,3 +69,5 @@ include::object-util.adoc[leveloffset=+1]
 include::store.adoc[leveloffset=+1]
 
 include::environment.adoc[leveloffset=+1]
+
+include::application-config.adoc[leveloffset=+1]

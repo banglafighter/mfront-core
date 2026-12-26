@@ -1,0 +1,38 @@
+[[application-config]]
+= Define application settings
+
+Each application owns its settings and defaults. Import these contracts from
+`mfront`. They add no runtime validation or default values.
+
+== Share framework fields
+
+Use `MConfig` when a class provides one or more framework fields. The optional
+strings are `apiBaseUrl`, `assetsBaseUrl` and `defaultTitle`. The two optional
+numbers are `mobileBreakpoint` and `desktopBreakpoint`.
+
+[source,typescript]
+----
+include::../src/config/m-config.ts[tag=shared-config]
+----
+
+Keep the concrete class type when passing settings between modules. Annotating
+`settings` as just `MConfig` would hide the application's `currency` property.
+
+== Keep custom settings and static data typed
+
+Use `MAppConfig<T>` for an application with its own settings. It preserves
+required fields from `T` and accepts optional framework fields. You can also
+pass a shared business contract as `T`. No premium dependency is required.
+
+[source,typescript]
+----
+include::../src/config/config-types.ts[tag=custom-config]
+----
+
+Use `MStaticConfig<T>` for the application's static data shape. It makes
+top-level properties readonly at compile time. Declare nested arrays or
+objects readonly separately when needed. Values are not frozen at runtime.
+
+When migrating from SEMS, supply the actual static data type instead of
+relying on predefined `staticNav` or `otherData` fields. Replace the empty
+`MConfigDefault` class with application defaults or an empty settings object.
