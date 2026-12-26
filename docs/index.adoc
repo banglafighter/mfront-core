@@ -25,6 +25,8 @@ The examples cover student form values, buttons, validation errors and labels.
 |<<environment,env>>
 |Define application settings and static data
 |<<application-config,Configuration contracts>>
+|Design HTTP clients and backend integrations
+|<<http,HTTP contracts>>
 |===
 
 == Use the workspace package
@@ -71,3 +73,5 @@ include::store.adoc[leveloffset=+1]
 include::environment.adoc[leveloffset=+1]
 
 include::application-config.adoc[leveloffset=+1]
+
+include::http.adoc[leveloffset=+1]

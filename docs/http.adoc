@@ -1,0 +1,44 @@
+[[http]]
+= HTTP contracts
+
+The public package exports types for application code and integration adapters.
+These examples take an injected client. Applications can create one with
+`createHTTPClient` from `mfront`.
+
+[source,typescript]
+----
+include::../src/http/http-client.ts[tag=http-client]
+----
+
+== Choose a request
+
+Use `call` in synchronous handlers. It returns a task with a detachable
+`cancel` function. Use `request` to await a result. Inspect `kind` to distinguish
+data, a download and a failure. Keep the full result for pagination, headers,
+server messages and field errors.
+
+* `params` carries query fields and defaults to GET when there is no body.
+* `json` supplies a JSON body. `data` supplies form fields or a prepared FormData.
+  Each defaults to POST. An explicit method overrides the default.
+* Only one body format is allowed. Preserve repeated files and existing FormData.
+* `download: true` accepts an attachment or a JSON response. A string supplies
+  a preferred filename. A download result indicates handoff to the browser.
+* `download(files, options)` describes a batch with per-request results.
+* `showLoader` defaults to true. Background requests can opt out with false.
+  Visible requests must balance their loading count once, including cancellation.
+* Treat cancellation as a distinct callback and run final cleanup once.
+  Progress percentages may be unavailable when the total size is unknown.
+
+== Connect a backend
+
+The client applies the processor before encoding a request. Its optional
+`prepare` method can wrap JSON for a particular backend. Pass query values
+and prepared body separately to `HTTPTransport.execute`. Return status,
+headers and body for HTTP failures too. For a network failure without an
+HTTP response, use status zero and a classified error.
+
+The client handles file attachments separately. For other responses,
+`HTTPProcessor.process` maps the result to data or a failure, including
+business failures returned with HTTP 200. Keep validation errors and
+pagination available to the caller. A result type parameter does not validate
+remote data. Validate untrusted responses before using them.

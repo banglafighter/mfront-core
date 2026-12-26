@@ -10,3 +10,5 @@ mFront all core shared logic and services
 [Shared stores](docs/store.adoc)
 
 [Application configuration](docs/application-config.adoc)
+
+[HTTP contracts](docs/http.adoc)
