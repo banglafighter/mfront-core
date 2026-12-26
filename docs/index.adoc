@@ -21,6 +21,8 @@ The examples cover student form values, buttons, validation errors and labels.
 |<<object-util,ObjectUtil>>
 |Share state across components and services
 |<<store,createStore>>
+|Read public environment settings
+|<<environment,env>>
 |===
 
 == Use the workspace package
@@ -48,6 +50,7 @@ function requireField(value: ScalarValue | undefined, label: string): UINode {
 ----
 
 Use value imports for `MFrontException`, `StringUtil`, `ObjectUtil` and `createStore`.
+Environment helpers `env`, `EnvKey` and `createEnv` are also value imports.
 Use type imports for the remaining exports. The UI types use React declarations
 through `mfront-runtime`. Rendering the TSX examples requires a React application.
 
@@ -62,3 +65,5 @@ include::string-util.adoc[leveloffset=+1]
 include::object-util.adoc[leveloffset=+1]
 
 include::store.adoc[leveloffset=+1]
+
+include::environment.adoc[leveloffset=+1]
