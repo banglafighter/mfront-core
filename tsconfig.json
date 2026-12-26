@@ -11,6 +11,7 @@
     "types": []
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "test/**/*.types.ts"
   ]
 }
