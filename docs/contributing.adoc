@@ -1,0 +1,25 @@
+= Maintaining the MFront Core guide
+
+Update the documentation in the same change as each public API migration.
+
+. Review the behavior and the public exports in `src/index.ts`.
+. Add a task-focused page or extend an existing page. Include a short example,
+  the expected result, a common mistake and any migration impact.
+. Use `[source,typescript]` or `[source,tsx]`. Import through `mfront-core`.
+  If the example already exists below the implementation, use a named AsciiDoc
+  tag and include that region. See the exception page for a working example.
+. Give a new page a stable anchor and include it from `index.adoc` with
+  `leveloffset=+1`. Add a link to the opening task table.
+. Run `pnpm typecheck` and `pnpm test` in the package. These checks cover
+  source and tests. Separately compile the documentation snippets, including
+  tagged examples, because TypeScript ignores comments and AsciiDoc.
+. Render the guide from the package root with Asciidoctor installed.
+
+[source,shell]
+----
+asciidoctor -o dist/mfront-core.html docs/index.adoc
+----
+
+Create the output directory first if it is missing. Open the HTML and check
+navigation, tables, imports and examples. Keep the generated file out of Git.
+Build the guide from a source checkout so the exception include is available.

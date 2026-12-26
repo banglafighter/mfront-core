@@ -1,0 +1,42 @@
+[[string-util]]
+= StringUtil
+
+Use these static methods to convert field names, validate optional text and
+shorten labels. Import the class once and call the methods directly.
+
+[source,typescript]
+----
+include::../src/utils/string-util.ts[tag=string-util]
+----
+
+== Convert identifiers
+
+Replace `MMUtil.camelToKebab(positionType)` with
+`StringUtil.camelToKebab(positionType)`. Existing toast positions keep their
+CSS names. Both camel-case splitters preserve the SEMS rules for ASCII
+letters and digits. For example, `field12Name` becomes `field-12-name`.
+
+Case conversion can lose information. `userID` becomes `user-id` and converts
+back to `userId`. The reverse helpers remove the specified separator before
+an ASCII letter or digit and uppercase that character. Use lowercase input
+such as `student_id` for predictable camel case.
+
+== Turn a field name into a label
+
+Use `toHumanReadable` for headings and form labels. It splits camelCase,
+PascalCase and digit boundaries, then treats spaces, underscores, hyphens
+and dots as word separators. Repeated separators collapse into one space.
+
+Mixed-case identifiers preserve uppercase runs, so HTTPServerURL becomes
+HTTP Server URL. Fully uppercase multiword input becomes title case,
+so STUDENT_ID becomes Student Id. Use a custom label when a field needs
+specific acronym spelling. Keep the original identifier for data access.
+
+== Check and display text
+
+* `isBlank` accepts null, undefined, empty strings and whitespace as blank.
+  The string `"0"` is a value.
+* `capitalize` uppercases the first Unicode code point and preserves the rest.
+* `truncate` counts grapheme clusters using `Intl.Segmenter`. The limit includes
+  the ellipsis. A limit of zero returns an empty string. Text that fits stays
+  unchanged. Negative or non-safe-integer limits throw `RangeError`.

@@ -1,0 +1,32 @@
+[[object-util]]
+= ObjectUtil
+
+Use these methods for plain data records such as form values and component
+props. Each transformation creates a shallow copy of own enumerable fields,
+including symbols. Nested objects stay shared. Avoid passing class instances
+or arrays because the copy loses their prototype.
+
+[source,typescript]
+----
+include::../src/utils/object-util.ts[tag=object-util]
+----
+
+== Apply defaults to toast settings
+
+Replace `MMUtil.setPropsDefault(props, defaults)` with
+`ObjectUtil.withDefaults(props, defaults)`. The argument order stays the same.
+An incoming `undefined` used to overwrite a default. It now leaves the default
+in place. An undefined incoming field with no default is omitted.
+Explicit `null`, `false`, zero and empty strings still override defaults.
+
+Supply a default for every optional field you need to read as required.
+Keep the defaults object inferred so TypeScript knows which fields it provides.
+A nested value replaces the entire matching default object.
+
+== Select, clean and inspect fields
+
+* Use `pick` for an allowlist and `omit` to exclude named keys.
+* Use `removeUndefined` to keep explicit nulls, or `removeNullish` to drop both.
+* `isEmpty` checks own enumerable fields. A field set to undefined still counts.
+* `hasOwn` also finds non-enumerable properties and ignores inherited keys.
+* `isPlainObject` accepts objects with the local Object prototype or a null prototype.

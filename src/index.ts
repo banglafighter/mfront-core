@@ -1,2 +1,5 @@
 export type { ScalarValue } from "./types/common-types.ts"
 export type { UINode, UIElement, UIElementType, UIComponent, UIComponentProps } from "./types/ui-types.ts"
+export { MFrontException } from "./exceptions/mfront-exception.ts"
+export { ObjectUtil } from "./utils/object-util.ts"
+export { StringUtil } from "./utils/string-util.ts"

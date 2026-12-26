@@ -1,0 +1,51 @@
+[[exceptions]]
+= MFrontException
+
+Use `MFrontException` when an operation cannot continue and the caller needs a
+message, structured details or the original failure. For example, a form can
+identify the field to highlight without parsing a human-readable message.
+
+[cols="2,3",options="header"]
+|===
+|API |Behavior
+|`new MFrontException<T>(message?, options?)` |Creates a native error with the name `MFrontException`. The default detail type is `unknown`.
+|`errorDetails` |Optional application-specific information of type `T`. It starts as `undefined`.
+|`setErrorDetails(details)` |Updates the same error and returns it, preserving its subclass.
+|`cause` |The original failure passed through the native error options.
+|===
+
+== Create, wrap and specialize errors
+
+[source,typescript]
+----
+include::../src/exceptions/mfront-exception.ts[tag=mfront-exception]
+----
+
+== Handle an unknown failure
+
+The generic type is erased at runtime. Checking `instanceof MFrontException`
+identifies the error class but does not validate its details. Check the field
+before using it, and propagate errors the handler cannot process.
+
+[source,typescript]
+----
+import { MFrontException } from "mfront-core"
+
+function fieldToHighlight(error: unknown): string {
+    if (error instanceof MFrontException) {
+        const details: unknown = error.errorDetails
+        if (details && typeof details === "object" && "field" in details && typeof details.field === "string") {
+            return details.field
+        }
+    }
+    throw error
+}
+
+const failure = new MFrontException<{ field: string }>("Required")
+    .setErrorDetails({ field: "studentName" })
+
+const field = fieldToHighlight(failure) // "studentName"
+----
+
+Keep field metadata in `errorDetails` and the underlying failure in `cause`.
+Do not put passwords, tokens or raw student records into exception details.

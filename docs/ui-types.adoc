@@ -1,0 +1,61 @@
+[[ui-types]]
+= Choosing a UI type
+
+First decide who creates the element. If a caller passes `<SaveButton />`,
+it has already created an element. If it passes `SaveButton`, your component
+can supply props and render it later.
+
+[cols="2,3,2",options="header"]
+|===
+|Type |When to use it |Example
+|`UINode` |A slot accepts anything React can render, including empty content. |A text label or JSX
+|`UIElement` |The caller supplies one element. |An icon such as `<span />`
+|`UIElementType` |Choose a tag or component to render. |`"button"` or `SaveButton`
+|`UIComponent<P>` |Require a component that accepts a known props contract. |A button renderer
+|`UIComponentProps<T>` |Derive props from a tag or existing component. |`UIComponentProps<"button">`
+|===
+
+== Build a button and reuse its props
+
+Put this example in a TSX file with the React JSX transform enabled.
+
+[source,tsx]
+----
+import type {
+    UINode, UIElement, UIElementType, UIComponent, UIComponentProps
+} from "mfront-core"
+
+type SaveProps = { label: UINode; icon?: UIElement }
+
+const SaveButton: UIComponent<SaveProps> = ({ label, icon }) => (
+    <button type="submit">{icon}{label}</button>
+)
+
+const props: UIComponentProps<typeof SaveButton> = {
+    label: <strong>Save student</strong>,
+    icon: <span aria-hidden="true">✓</span>
+}
+
+const button: UIElement = <SaveButton {...props} />
+const target: UIElementType = SaveButton
+const nativeProps: UIComponentProps<"button"> = { disabled: true }
+----
+
+The label can also be `"Save student"` or `null`. A plain string cannot
+replace the icon because the icon requires an element. Use `typeof SaveButton`
+when deriving props from the component value. For a built-in tag, pass
+the literal type `"button"` directly.
+
+== Common mistakes
+
+* Pass `SaveButton` to a component slot and `<SaveButton label="Save" />`
+  to an element slot.
+* A boolean is a valid node, but React renders it as empty content.
+  Convert it to display text when the user needs to see the value.
+* An optional icon can be omitted. Allow `null` explicitly if callers need
+  to pass it as a separate state.
+
+== Migrating from mmcore
+
+The five public type names are unchanged. Import them with `import type`
+from `mfront-core`. Their React definitions are supplied by `mfront-runtime`.
