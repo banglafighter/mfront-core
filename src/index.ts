@@ -3,3 +3,5 @@ export type { UINode, UIElement, UIElementType, UIComponent, UIComponentProps } 
 export { MFrontException } from "./exceptions/mfront-exception.ts"
 export { ObjectUtil } from "./utils/object-util.ts"
 export { StringUtil } from "./utils/string-util.ts"
+export { createStore } from "./store/create-store.ts"
+export type { Store, StoreInitializer, StoreOptions, StoreStorage } from "./store/store-types.ts"

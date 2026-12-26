@@ -19,6 +19,8 @@ The examples cover student form values, buttons, validation errors and labels.
 |<<string-util,StringUtil>>
 |Apply defaults or select and clean fields
 |<<object-util,ObjectUtil>>
+|Share state across components and services
+|<<store,createStore>>
 |===
 
 == Use the workspace package
@@ -45,8 +47,8 @@ function requireField(value: ScalarValue | undefined, label: string): UINode {
 }
 ----
 
-Use value imports for `MFrontException`, `StringUtil` and `ObjectUtil`.
-Use type imports for the other six exports. The UI types use React declarations
+Use value imports for `MFrontException`, `StringUtil`, `ObjectUtil` and `createStore`.
+Use type imports for the remaining exports. The UI types use React declarations
 through `mfront-runtime`. Rendering the TSX examples requires a React application.
 
 include::common-types.adoc[leveloffset=+1]
@@ -58,3 +60,5 @@ include::exceptions.adoc[leveloffset=+1]
 include::string-util.adoc[leveloffset=+1]
 
 include::object-util.adoc[leveloffset=+1]
+
+include::store.adoc[leveloffset=+1]

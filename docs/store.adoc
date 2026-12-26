@@ -1,0 +1,48 @@
+[[store]]
+= Create and share a store
+
+Use `createStore` for state shared by components and services. Create a store
+once per application or server request. Calling it on every render loses state.
+Give the returned hook a name starting with `use`.
+
+[source,typescript]
+----
+include::../src/store/create-store.ts[tag=store]
+----
+
+== Read and update state
+
+* In React, call the hook with a selector. Select a primitive or a stable reference.
+* In services, `get()` reads a snapshot. Use the initializer's `get` inside actions
+  after initialization. The first state does not exist while it is being created.
+* `set(partial)` and `set(state => partial)` shallowly merge updates.
+  Replace nested objects immutably.
+* `subscribe(listener)` receives current and previous state. With a selector,
+  listeners receive changes to the selected value using `Object.is`.
+  Call the returned function to unsubscribe.
+* `reset()` replaces state with the initializer's original values, including actions.
+  Persistence writes the restored defaults.
+
+== Save selected fields
+
+[source,typescript]
+----
+import { createStore } from "mfront"
+
+type Preferences = { theme: string; busy: boolean }
+
+const usePreferences = createStore<Preferences>(() => ({ theme: "light", busy: false }), {
+    persist: { name: "preferences", fields: ["theme"] },
+})
+----
+
+Only the theme survives a reload. Use a unique storage name per store.
+Without `fields`, all JSON-serializable data is eligible. Functions stay in memory.
+Use `persist.storage` for a synchronous adapter with `getItem`, `setItem` and
+`removeItem`. The default uses browser local storage when available.
+Stored values are not schema-validated. Avoid sensitive data and change the
+storage key when the data format changes incompatibly.
+
+Set `devtools: true` for development inspection. Both options are off by default.
+Replace `mmCreateStore` with `createStore` and `MStore<T>` with `Store<T>`.
+Import these and `StoreInitializer`, `StoreOptions` and `StoreStorage` from `mfront`.
