@@ -1,7 +1,7 @@
 import type { HTTPHeaders, HTTPPagination } from "./http-types.ts"
 
 export interface HTTPError {
-    type: "network" | "timeout" | "cancelled" | "http" | "serialization" | "business" | "unknown"
+    type: "network" | "timeout" | "cancelled" | "http" | "serialization" | "interceptor" | "business" | "unknown"
     message: string
     cause?: unknown
 }

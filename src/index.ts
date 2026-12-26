@@ -14,3 +14,4 @@ export type { HTTPError, HTTPSuccess, HTTPFailure, HTTPDownload, HTTPDownloadRes
 export type { HTTPTransportRequest, HTTPTransportResponse, HTTPTransport } from "./http/http-transport.ts"
 export type { HTTPProcessor } from "./http/http-processor.ts"
 export type { HTTPTask, HTTPCallbacks, HTTPDownloadItem, HTTPBatchOptions, HTTPClient } from "./http/http-client.ts"
+export type { HTTPInterceptor } from "./http/http-interceptor.ts"
