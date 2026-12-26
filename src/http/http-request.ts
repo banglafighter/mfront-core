@@ -4,15 +4,18 @@ type FormValue = string | number | boolean | null | undefined | PlatformInstance
 export type HTTPFormData = PlatformInstance<"FormData"> | Readonly<Record<string, FormValue | readonly FormValue[]>>
 
 export type HTTPPayload<TJson = unknown, TForm extends object = HTTPFormData> =
-    | { json: TJson; data?: never }
-    | { data: TForm; json?: never }
-    | { json?: never; data?: never }
+    | { json: TJson; data?: never; text?: never; form?: never }
+    | { data: TForm; json?: never; text?: never; form?: never }
+    | { text: string; json?: never; data?: never; form?: never }
+    | { form: HTTPParams | PlatformInstance<"URLSearchParams">; json?: never; data?: never; text?: never }
+    | { json?: never; data?: never; text?: never; form?: never }
 
 export interface HTTPRequestOptions {
     method?: HTTPMethod
     params?: HTTPParams
     headers?: HTTPHeaders
     baseURL?: string
+    isAbsoluteUrl?: boolean
     timeout?: number
     signal?: PlatformInstance<"AbortSignal">
     responseType?: HTTPResponseType
