@@ -33,7 +33,7 @@ server messages and field errors.
 
 The client applies the processor before encoding a request. Its optional
 `prepare` method can wrap JSON for a particular backend. Pass query values
-and prepared body separately to `HTTPTransport.execute`. Return status,
+and prepared body separately to the HTTP implementation. Return status,
 headers and body for HTTP failures too. For a network failure without an
 HTTP response, use status zero and a classified error.
 
