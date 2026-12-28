@@ -1,0 +1,36 @@
+[[environment]]
+= Read application settings
+
+Declare public keys in the application build config. Each app can choose
+its own directory and keys. API_BASE_URL and ASSETS_BASE_URL are shared.
+The following option belongs alongside `platforms` in the application config.
+
+[source,typescript]
+----
+publicEnvKeys: ["APPLICATION_NAME", "ENABLE_REVIEWS", "CART_LIMIT", "CATEGORIES"],
+----
+
+Read the injected values through the public package.
+
+[source,typescript]
+----
+include::../src/config/environment.ts[tag=environment]
+----
+
+== Choose a reader
+
+* `env.get(key)` returns a string or undefined. `env.has(key)` counts empty strings.
+* `env.required(key)` rejects missing, empty or whitespace-only values.
+* `env.string(key, fallback)` preserves empty strings.
+* `env.number(key, fallback)` rejects blank and non-finite input.
+* `env.boolean(key, fallback)` accepts true, false, 1 and 0 ignoring case and surrounding whitespace.
+* `env.json(key, validate, fallback)` parses JSON and checks the result with a type guard.
+
+Fallbacks apply only to missing values. Invalid input throws an error naming the key.
+Replace `envValue` with the appropriate typed reader. Replace
+`envAppConfig("platform", "web")` with `env.app?.platform ?? "web"`.
+Build metadata is absent outside the Vite integration.
+
+Use `createEnv({ CART_LIMIT: "0" })` for an independent reader in tests.
+The default reader uses build-time values and does not look up arbitrary globals.
+Keep secrets out of client configuration.

@@ -1,0 +1,17 @@
+{
+  "extends": "mfront-config/tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "lib": [
+      "ES2022"
+    ],
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.types.ts"
+  ]
+}

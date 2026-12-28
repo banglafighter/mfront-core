@@ -1,0 +1,77 @@
+= MFront Core developer guide
+:toc: left
+:toclevels: 2
+:sectanchors:
+
+This guide covers the public exports of `mfront-core` on the `v2-engine` branch.
+The examples cover student form values, buttons, validation errors and labels.
+
+[cols="2,3",options="header"]
+|===
+|I want to… |Start here
+|Keep a value such as `0`, `false` or a student name
+|<<scalar-value,ScalarValue>>
+|Accept a label, an icon, a tag or a component
+|<<ui-types,UI types>>
+|Report an error and keep the underlying cause
+|<<exceptions,MFrontException>>
+|Convert field names, check blank text or shorten labels
+|<<string-util,StringUtil>>
+|Apply defaults or select and clean fields
+|<<object-util,ObjectUtil>>
+|Share state across components and services
+|<<store,createStore>>
+|Read public environment settings
+|<<environment,env>>
+|Define application settings and static data
+|<<application-config,Configuration contracts>>
+|Design HTTP clients and backend integrations
+|<<http,HTTP contracts>>
+|===
+
+== Use the workspace package
+
+Applications import the APIs in this guide from `mfront`. The examples below
+use `mfront-core` for internal library development and package tests.
+
+In an existing pnpm workspace that includes both `mfront-core` and
+`mfront-runtime`, add `"mfront-core": "workspace:*"` to the consuming
+package's `dependencies` and run `pnpm install` at the workspace root.
+The examples use the package entry point. They do not require imports
+from internal source paths.
+
+[source,typescript]
+----
+import { MFrontException } from "mfront-core"
+import type { ScalarValue, UINode } from "mfront-core"
+
+function requireField(value: ScalarValue | undefined, label: string): UINode {
+    if (value === undefined) {
+        throw new MFrontException(label + " is missing")
+    }
+    return String(value)
+}
+----
+
+Use value imports for `MFrontException`, `StringUtil`, `ObjectUtil` and `createStore`.
+Environment helpers `env`, `EnvKey` and `createEnv` are also value imports.
+Use type imports for the remaining exports. The UI types use React declarations
+through `mfront-runtime`. Rendering the TSX examples requires a React application.
+
+include::common-types.adoc[leveloffset=+1]
+
+include::ui-types.adoc[leveloffset=+1]
+
+include::exceptions.adoc[leveloffset=+1]
+
+include::string-util.adoc[leveloffset=+1]
+
+include::object-util.adoc[leveloffset=+1]
+
+include::store.adoc[leveloffset=+1]
+
+include::environment.adoc[leveloffset=+1]
+
+include::application-config.adoc[leveloffset=+1]
+
+include::http.adoc[leveloffset=+1]

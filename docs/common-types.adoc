@@ -1,0 +1,45 @@
+[[scalar-value]]
+= ScalarValue
+
+Use `ScalarValue` when a field accepts a string, number or boolean.
+If a field only accepts one of those types, declare that narrower type directly.
+
+[source,typescript]
+----
+import type { ScalarValue } from "mfront-core"
+
+const fields = new Map<string, ScalarValue>([
+    ["studentName", "Samira"],
+    ["absenceCount", 0],
+    ["hasScholarship", false],
+    ["note", ""]
+])
+
+function displayField(key: string): string {
+    const value = fields.get(key)
+    return value === undefined ? "Missing" : String(value)
+}
+----
+
+[cols="1,1,2",options="header"]
+|===
+|Field |Result |Reason
+|`absenceCount` |`"0"` |Zero is a recorded count.
+|`hasScholarship` |`"false"` |The answer is explicitly negative.
+|`note` |`""` |An empty string is allowed.
+|`grade` |`"Missing"` |The map has no entry for the key.
+|===
+
+== Handling missing values
+
+A truthiness check such as `if (!value)` treats all four cases above as missing.
+Check for `undefined` explicitly. If a data source uses `null` to represent
+an empty field, declare `ScalarValue | null` at that boundary.
+Arrays, objects and dates require their own types.
+
+== Migrating from mmcore
+
+Replace `MixType` with `ScalarValue` and import it from `mfront-core`.
+The three accepted primitives are unchanged. V2 has no `MixType` alias.
+TypeScript checks this contract at compile time. Validate untrusted input
+before assigning it to a field.
