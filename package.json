@@ -40,6 +40,9 @@
     "version:release": "pnpm version patch --no-git-tag-version",
     "publish:release": "pnpm publish --tag latest"
   },
+  "dependencies": {
+    "mfront-runtime": "workspace:*"
+  },
   "devDependencies": {
     "mfront-config": "workspace:*",
     "typescript": "catalog:"
