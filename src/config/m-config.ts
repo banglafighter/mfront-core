@@ -7,3 +7,5 @@ export interface MConfig {
 }
 
 export type MAppConfig<T extends object> = MConfig & T
+
+export type MStaticConfig<T = object> = Readonly<T>
